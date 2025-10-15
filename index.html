@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PacMan Game</title>
+    <style>
+        div#gameArea {
+            width: 800px;
+            height: 500px;
+            position: relative;
+            background-color: pink;
+            overflow: hidden;
+        }
+        #create {
+            background-color: rgb(86, 206, 120);
+        }
+        #move {
+            background-color: rgb(107, 219, 113);
+        }
+    </style>
+</head>
+<body>
+    <button onclick="create()" id="create">Add PacMan</button>
+    <button onclick="move()" id="move">Start Game</button>
+
+    <div id="gameArea"></div>
+    
+    <script>
+        var PacMan = [];
+        var x_pos = [];
+        var y_pos = [];
+        var x_vel = [];
+        var y_vel = [];
+        var direction = [];
+        var index = 0;
+
+        var PacMan12 = ["pacman.png", "pacemancopy.png"];
+        var PacMan34 = ["pacemancopy.png", "pacman.png"];
+
+        function create() {
+            var xpos = Math.random() * 700;
+            var ypos = Math.random() * 450;
+
+            var new_image = document.createElement('img');
+            new_image.src = "pacman.png";
+            new_image.style.width = "50px";
+            new_image.style.position = "absolute";
+            new_image.style.left = xpos + "px";
+            new_image.style.top = ypos + "px";
+
+            // Add to arrays
+            PacMan.push(new_image);
+            x_pos.push(xpos);
+            y_pos.push(ypos);
+            x_vel.push(Math.random() * 10 + 5);
+            y_vel.push(Math.random() * 10 + 5);
+            direction.push(1);
+
+            document.getElementById("gameArea").appendChild(new_image);
+        }
+
+        function move() {
+            index++;
+            for (let i = 0; i < PacMan.length; i++) {
+                x_pos[i] += x_vel[i];
+                y_pos[i] += y_vel[i];
+
+                // Bounce on walls
+                if (x_pos[i] <= 0 || x_pos[i] >= 750) {
+                    x_vel[i] = -x_vel[i];
+                    direction[i] = -direction[i];
+                }
+                if (y_pos[i] <= 0 || y_pos[i] >= 450) {
+                    y_vel[i] = -y_vel[i];
+                    direction[i] = -direction[i];
+                }
+
+                // Animate mouth
+                if (direction[i] === 1) {
+                    PacMan[i].src = index % 2 === 0 ? PacMan12[0] : PacMan12[1];
+                } else {
+                    PacMan[i].src = index % 2 === 0 ? PacMan34[0] : PacMan34[1];
+                }
+
+                // Update position
+                PacMan[i].style.left = x_pos[i] + "px";
+                PacMan[i].style.top = y_pos[i] + "px";
+            }
+            setTimeout(move, 100);
+        }
+    </script>
+</body>
+</html>
+
